@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   },
   date: {
     marginTop: 6,
-    fontSize: 14,
+    fontSize: 18,
     color: '#6B7280',
     textAlign: 'center',
   },

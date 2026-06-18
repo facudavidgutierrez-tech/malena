@@ -1,6 +1,19 @@
 import { SHEETS_CSV_URL } from '../constants/config';
 import { Article } from '../types/Article';
 
+function parseCSVLine(line: string): string[] {
+  const result: string[] = [];
+  let current = '';
+  let inQuotes = false;
+  for (const ch of line) {
+    if (ch === '"') { inQuotes = !inQuotes; }
+    else if (ch === ',' && !inQuotes) { result.push(current); current = ''; }
+    else { current += ch; }
+  }
+  result.push(current);
+  return result;
+}
+
 function parseCSV(csv: string): Article[] {
   const lines = csv.trim().split('\n');
   if (lines.length < 2) return [];
@@ -12,8 +25,7 @@ function parseCSV(csv: string): Article[] {
   const provIdx = headers.indexOf('proveedor');
 
   return lines.slice(1).map((line) => {
-    // Handle fields that may contain commas inside quotes
-    const fields = line.match(/(".*?"|[^",\n]+|(?<=,)(?=,)|^(?=,)|(?<=,)$)/g) ?? line.split(',');
+    const fields = parseCSVLine(line);
     const clean = (i: number) => (fields[i] ?? '').replace(/^"|"$/g, '').trim();
     return {
       nombre: clean(nameIdx),

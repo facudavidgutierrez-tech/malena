@@ -6,6 +6,7 @@ import {
   FlatList,
   StyleSheet,
   StatusBar,
+  ActivityIndicator,
 } from 'react-native';
 import { useArticles } from '../hooks/useArticles';
 import { SearchBar } from '../components/SearchBar';
@@ -46,15 +47,22 @@ export default function HomeScreen() {
           lastUpdated={lastUpdated}
         />
 
+        {/* Loading indicator */}
+        {isLoading && (
+          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+            <ActivityIndicator size="large" color="#2563EB" />
+          </View>
+        )}
+
         {/* Error message */}
-        {errorMessage && (
+        {!isLoading && errorMessage && (
           <View style={styles.errorBox}>
             <Text style={styles.errorText}>{errorMessage}</Text>
           </View>
         )}
 
         {/* No cache message */}
-        {showNoCache && !errorMessage && (
+        {!isLoading && showNoCache && !errorMessage && (
           <View style={styles.infoBox}>
             <Text style={styles.infoText}>
               Sin datos. Conectate a internet y presioná Actualizar.
@@ -63,28 +71,30 @@ export default function HomeScreen() {
         )}
 
         {/* Search bar */}
-        {articles.length > 0 && (
+        {!isLoading && articles.length > 0 && (
           <SearchBar value={query} onChangeText={setQuery} />
         )}
 
         {/* Hint */}
-        {showHint && (
+        {!isLoading && showHint && (
           <Text style={styles.hint}>Escribí al menos 2 letras para buscar</Text>
         )}
 
         {/* Empty result */}
-        {showEmpty && (
+        {!isLoading && showEmpty && (
           <Text style={styles.hint}>No se encontraron artículos</Text>
         )}
 
         {/* Results list */}
-        <FlatList
-          data={filteredArticles}
-          keyExtractor={(item, index) => `${item.nombre}-${index}`}
-          renderItem={({ item }) => <ArticleCard article={item} />}
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={styles.list}
-        />
+        {!isLoading && (
+          <FlatList
+            data={filteredArticles}
+            keyExtractor={(item, index) => `${item.nombre}-${index}`}
+            renderItem={({ item }) => <ArticleCard article={item} />}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={styles.list}
+          />
+        )}
       </View>
     </SafeAreaView>
   );

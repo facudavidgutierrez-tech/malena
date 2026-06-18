@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TextInput, StyleSheet } from 'react-native';
+import { View, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface Props {
@@ -19,9 +19,13 @@ export function SearchBar({ value, onChangeText }: Props) {
         placeholderTextColor="#9CA3AF"
         autoCorrect={false}
         autoCapitalize="none"
-        clearButtonMode="while-editing"
         returnKeyType="search"
       />
+      {value.length > 0 && (
+        <TouchableOpacity onPress={() => onChangeText('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+          <Ionicons name="close-circle" size={24} color="#9CA3AF" />
+        </TouchableOpacity>
+      )}
     </View>
   );
 }
